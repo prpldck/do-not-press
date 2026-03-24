@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DO NOT PRESS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 2rem;
+      color: #ff4444;
+      text-shadow: 0 0 20px #ff0000;
+    }
+
+    #btn {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ff6b6b, #cc0000);
+      border: 6px solid #880000;
+      box-shadow: 0 8px 0 #550000, 0 0 40px #ff000066;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 2px 4px #00000099;
+      letter-spacing: 0.05em;
+      transition: transform 0.1s, box-shadow 0.1s;
+      outline: none;
+    }
+
+    #btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #550000, 0 0 40px #ff000099;
+    }
+
+    #message {
+      margin-top: 2.5rem;
+      font-size: 1.2rem;
+      min-height: 2rem;
+      text-align: center;
+      max-width: 500px;
+      padding: 0 1rem;
+      color: #ffdd57;
+      text-shadow: 0 0 10px #ffaa00;
+      transition: opacity 0.3s;
+    }
+
+    #counter {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠️ DO NOT PRESS ⚠️</h1>
+  <button id="btn" onclick="pressIt()">DO NOT<br>PRESS</button>
+  <div id="message">I'm warning you...</div>
+  <div id="counter"></div>
+
+  <script>
+    const messages = [
+      "I said DON'T. 😤",
+      "Oh no. You did it. You actually did it.",
+      "NASA has been notified.",
+      "A single tear runs down a penguin's face in Antarctica.",
+      "You've been added to 3 government lists.",
+      "The Wi-Fi in your house just got 5% slower. Forever.",
+      "Somewhere, a printer started printing. No one knows why.",
+      "Your future self is SO disappointed right now.",
+      "A seagull just stole someone's chips. That's on you.",
+      "The simulation has logged this incident.",
+      "You have been reported to the Department of Button Crimes.",
+      "A cat somewhere knocked something off a table just to spite you.",
+      "404: Dignity not found.",
+      "Your Spotify algorithm will never recover from this.",
+      "The button... it grows stronger with each press.",
+      "You're legally required to press it again now. It's the law.",
+      "Historians will write about this moment.",
+      "The button has accepted you as its master. 🔴",
+      "MAXIMUM PRESTIGE ACHIEVED. You are the Button Lord.",
+      "Okay fine. I respect the commitment. 👏",
+    ];
+
+    let count = 0;
+
+    function pressIt() {
+      count++;
+      const msg = messages[Math.min(count - 1, messages.length - 1)];
+      const el = document.getElementById('message');
+      const counter = document.getElementById('counter');
+
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.textContent = msg;
+        el.style.opacity = 1;
+      }, 150);
+
+      counter.textContent = `Times pressed: ${count}`;
+
+      document.body.classList.remove('shake');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake');
+
+      if (count >= 20) {
+        document.body.style.background = '#1a0000';
+      }
+    }
+  </script>
+</body>
+</html>
